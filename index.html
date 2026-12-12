@@ -98,6 +98,17 @@ input[type=text],input[type=tel],textarea{width:100%;padding:11px;border-radius:
 <script>
 // UBAH DI SINI: nombor WhatsApp kedai (format 60, tanpa + dan tanpa sempang) dan harga
 var WA_NUMBER = "60192993681";
+// Tampal URL Web app Apps Script di sini (selepas Deploy). Kosong = pesanan hanya ke WhatsApp.
+var SHEET_URL = "";
+function post(p){
+  if(!SHEET_URL) return Promise.resolve();
+  try{
+    return Promise.race([
+      fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p),keepalive:true}).catch(function(){}),
+      new Promise(function(r){setTimeout(r,3000);})
+    ]);
+  }catch(x){return Promise.resolve();}
+}
 var MENU = [
  {id:1,c:"nasi",n:"Nasi Ayam Rempah Balado",d:"Ayam rempah digoreng, disiram sambal balado.",p:10,r:4.8,rv:[["Aisyah","Rempahnya meresap, sambal balado memang kena!"],["Hafiz","Ayam rangup luar, lembut dalam. Wajib cuba."],["Nurul","Pedas yang sedap, saya order lagi minggu depan."]]},
  {id:2,c:"nasi",n:"Nasi Ayam Crispy Balado",d:"Ayam rangup bersalut sambal balado.",p:11,r:4.7,rv:[["Farid","Crispy betul, sampai rumah masih rangup."],["Siti","Anak-anak pun suka, boleh minta kurang pedas."]]},
@@ -167,7 +178,11 @@ el("send").onclick=function(){
   t+="\nJumlah makanan: "+rm(s)+"\nPenghantaran: "+(m==="express"?"Segera (paling cepat 30 minit)":"Biasa")+" – "+rm(f)+"\nJUMLAH: "+rm(s+f)+"\n\nNama: "+nm+"\nTelefon: "+ph+"\nAlamat: "+ad;
   var nt=el("nt").value.trim();if(nt)t+="\nCatatan: "+nt;
   t+="\n\nSila sahkan pesanan dan maklumkan cara pembayaran. Terima kasih!";
-  window.location.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t);
+  var items=MENU.filter(function(x){return cart[x.id];}).map(function(x){return cart[x.id]+" × "+x.n;}).join("; ");
+  var go=function(){window.location.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t);};
+  el("send").disabled=true;el("send").textContent="Menghantar...";
+  setTimeout(function(){el("send").disabled=false;el("send").textContent="Hantar Pesanan ke WhatsApp";},6000);
+  post({id:oid,name:nm,phone:ph,address:ad,items:items,subtotal:s,fee:f,delivery:m==="express"?"Segera (30 minit)":"Biasa",note:nt}).then(go);
 };
 render();
 </script>
