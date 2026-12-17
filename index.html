@@ -289,5 +289,36 @@ render();
   requestAnimationFrame(lukis);
 })();
 </script>
+  <script>
+// ===== ANIMASI GALAXY BILA HANTAR PESANAN =====
+(function(){
+  var asal=el("send").onclick;
+  el("send").onclick=function(){
+    var isi=function(id){var e=el(id);return e&&e.value.trim();};
+    // kalau borang belum lengkap, terus tunjuk mesej ralat
+    if(!count()||!isi("nm")||!isi("ph")||!isi(mode()==="pickup"?"tm":"ad"))return asal();
+    var c=document.createElement("canvas"),g=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight;
+    c.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:60";
+    document.body.appendChild(c);
+    var col=["#ffffff","#b9a6ff","#7fd4ff","#ff9ad5","#ffd75e"],S=[],R=Math.min(W,H)*.48,t0=Date.now();
+    for(var i=0;i<600;i++){var d=Math.random();S.push({d:d,a:(i%3)*2.094+d*5+(Math.random()-.5)*.7,c:col[i%5],s:Math.random()*2+.6});}
+    g.fillStyle="#0b0620";g.fillRect(0,0,W,H);
+    (function lukis(){
+      if(!c.isConnected)return;
+      var t=(Date.now()-t0)/1000,z=Math.min(t,1)*(1+Math.max(0,t-1.4)*2);
+      g.fillStyle="rgba(11,6,32,.3)";g.fillRect(0,0,W,H);
+      S.forEach(function(p){
+        var a=p.a+t*(2.2-p.d),r=p.d*R*z;
+        g.fillStyle=p.c;g.fillRect(W/2+Math.cos(a)*r,H/2+Math.sin(a)*r*.6,p.s,p.s);
+      });
+      g.fillStyle="#fff3df";g.textAlign="center";g.font="bold 18px Poppins,sans-serif";
+      g.fillText("Menghantar pesanan anda...",W/2,H*.85);
+      requestAnimationFrame(lukis);
+    })();
+    setTimeout(asal,2000);           // buka WhatsApp
+    setTimeout(function(){c.remove();},3500);
+  };
+})();
+</script>
 </body>
 </html>
