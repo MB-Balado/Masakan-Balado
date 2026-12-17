@@ -252,5 +252,42 @@ render();
   })();
 })();
 </script>
+  <style>
+:root{--bg:#0b0620!important;--card:rgba(28,18,52,.85)!important;--text:#fff3df!important;--muted:#cbbbe0!important;--accent:#ffc21a!important;--line:#43306b!important;color-scheme:dark!important}
+.panel{background:#150d30}
+</style>
+<script>
+// ===== LATAR GALAXY =====
+(function(){
+  var c=document.createElement("canvas"),g=c.getContext("2d"),W,H,S=[];
+  c.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none";
+  document.body.appendChild(c);
+  function saiz(){W=c.width=innerWidth;H=c.height=innerHeight;}
+  saiz();addEventListener("resize",saiz);
+  var col=["#ffffff","#b9a6ff","#7fd4ff","#ff9ad5","#ffd75e"];
+  for(var i=0;i<600;i++){
+    var spiral=i<450,d=Math.random();
+    S.push({d:d,a:spiral?(i%3)*2.094+d*5+(Math.random()-.5)*.7:Math.random()*6.283,
+      s:Math.random()*1.6+.4,c:col[i%5],v:spiral?.00012:.00002});
+  }
+  var diam=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function lukis(t){
+    g.clearRect(0,0,W,H);
+    var x=W/2,y=H*.55,R=Math.hypot(W,H)/2;
+    var n=g.createRadialGradient(x,y,0,x,y,R*.7);
+    n.addColorStop(0,"rgba(190,120,255,.45)");n.addColorStop(.4,"rgba(80,50,180,.18)");n.addColorStop(1,"rgba(0,0,0,0)");
+    g.fillStyle=n;g.fillRect(0,0,W,H);
+    S.forEach(function(p,i){
+      var a=p.a+(diam?0:t*p.v);
+      g.globalAlpha=.55+.45*Math.sin(t*.002+i);
+      g.fillStyle=p.c;
+      g.fillRect(x+Math.cos(a)*p.d*R,y+Math.sin(a)*p.d*R*.8,p.s,p.s);
+    });
+    g.globalAlpha=1;
+    if(!diam)requestAnimationFrame(lukis);
+  }
+  requestAnimationFrame(lukis);
+})();
+</script>
 </body>
 </html>
