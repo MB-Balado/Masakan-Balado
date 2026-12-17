@@ -1,190 +1,66 @@
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Masakan Balado – Order Online</title>
-<meta name="claude:search" content="Laman tempahan online untuk kedai Masakan Balado. Pelanggan melihat menu nasi ayam dan ikan keli balado serta air, membaca rating dan ulasan, memasukkan ke troli, memilih penghantaran segera atau biasa, dan menghantar pesanan ke WhatsApp. Tema merah dan kuning.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Anton&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#fff7e0;--card:#ffffff;--text:#2a120e;--muted:#7a5c52;--red:#b80f1f;--accent:#b80f1f;--yellow:#ffc21a;--line:#f3e0b0;--on-red:#ffffff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0b09;--card:#2a1511;--text:#fff3df;--muted:#d3ae9f;--red:#b80f1f;--accent:#ffc21a;--yellow:#ffc21a;--line:#472922;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1a0b09;--card:#2a1511;--text:#fff3df;--muted:#d3ae9f;--red:#b80f1f;--accent:#ffc21a;--yellow:#ffc21a;--line:#472922;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;padding-bottom:90px}
-header{background:radial-gradient(circle at 85% 10%,rgba(255,194,26,.28),transparent 45%),linear-gradient(160deg,#d3141f,#8c0913);color:#fff;padding:26px 16px 34px;text-align:center;border-bottom:7px solid var(--yellow);border-radius:0 0 28px 28px}
-header h1{margin:4px 0 0;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-size:2.5rem;letter-spacing:1.5px;color:var(--yellow);font-weight:400;text-transform:uppercase;text-shadow:0 3px 0 rgba(0,0,0,.28)}
-header p{margin:6px 0 14px;font-size:.95rem;opacity:.95}
-.kicker{display:inline-block;background:var(--yellow);color:#2a120e;font-weight:700;font-size:.75rem;padding:4px 12px;border-radius:99px;letter-spacing:.5px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:5px 11px;border-radius:99px;font-size:.78rem;font-weight:600}
-.ico{width:54px;height:54px;flex:none;border-radius:14px;background:linear-gradient(135deg,#ffd75e,#ffb300);display:flex;align-items:center;justify-content:center;font-size:1.7rem}
-.badge{background:var(--red);color:#fff;font-size:.65rem;padding:2px 8px;border-radius:99px;vertical-align:middle;font-weight:700}
-main{max-width:640px;margin:0 auto;padding:12px 14px}
-h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:1px;text-transform:uppercase;font-size:1.3rem;margin:26px 0 12px;padding-left:12px;border-left:6px solid var(--red)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:0 6px 18px rgba(120,20,10,.10)}
-.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.name{font-weight:700;font-size:1.05rem}
-.price{font-weight:800;color:var(--accent);white-space:nowrap}
-.stars{color:#f5a300;letter-spacing:1px}
-.meta{font-size:.85rem;color:var(--muted);margin-top:2px}
-.link{background:none;border:0;color:var(--accent);font-weight:600;padding:6px 0;cursor:pointer;font-size:.9rem}
-.reviews{display:none;margin-top:6px;border-top:1px dashed var(--line);padding-top:8px}
-.reviews.open{display:block}
-.rev{margin-bottom:8px;font-size:.9rem}
-.rev b{font-size:.85rem}
-.btn{background:linear-gradient(135deg,#d3141f,#a30c18);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:700;font-size:.95rem;cursor:pointer;box-shadow:0 4px 10px rgba(184,15,31,.3);font-family:inherit}
-.btn.alt{background:var(--yellow);color:#2b1410}
-.qty{display:flex;align-items:center;gap:10px}
-.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--accent);background:transparent;color:var(--accent);font-size:1.2rem;font-weight:800;cursor:pointer}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--red);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;z-index:5;border-top:4px solid var(--yellow)}
-.bar .btn{background:var(--yellow);color:#2b1410}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:10}
-.sheet.open{display:block}
-.panel{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow-y:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto}
-.panel h3{margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
-.x{background:none;border:0;font-size:1.6rem;color:var(--text);cursor:pointer}
-.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;cursor:pointer;background:var(--card)}
-.opt.sel{border-color:var(--red)}
-.opt input{margin-top:4px;accent-color:#c8102e}
-input[type=text],input[type=tel],textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;margin-bottom:8px}
-.sum{display:flex;justify-content:space-between;padding:3px 0}
-.total{font-weight:900;font-size:1.15rem;border-top:2px solid var(--yellow);margin-top:6px;padding-top:8px}
-.err{color:var(--red);font-weight:600;min-height:1.2em;margin:6px 0}
-.empty{text-align:center;color:var(--muted);padding:20px}
-</style>
-</head>
-<body>
-<header>
-  <div class="kicker">🌶️ HIDANGAN PEDAS ISTIMEWA</div>
-  <h1>Masakan Balado</h1>
-  <p>Pedas, sedap, menggoda. Order online, siap hantar!</p>
-  <div class="chips"><span>⭐ Rating 4.8</span><span>🛵 Hantar dari 30 minit</span><span>🔥 Masak segar</span></div>
-</header>
-<main>
-  <h2>Nasi Balado</h2>
-  <div id="nasi"></div>
-  <h2>Minuman</h2>
-  <div id="air"></div>
-</main>
-
-<div class="bar" id="bar">
-  <div><div id="bcount">0 item</div><b id="btotal">RM 0.00</b></div>
-  <button class="btn" id="open">Lihat Troli 🛒</button>
-</div>
-
-<div class="sheet" id="sheet">
-  <div class="panel">
-    <h3>Troli Anda <button class="x" id="close" aria-label="Tutup">×</button></h3>
-    <div id="lines"></div>
-    <h3 style="margin-top:14px">Pilihan Penghantaran</h3>
-    <label class="opt" id="o1"><input type="radio" name="d" value="express"><div><b>Segera (paling cepat 30 minit)</b><div class="meta">Caj penghantaran RM 5.00</div></div></label>
-    <label class="opt sel" id="o2"><input type="radio" name="d" value="normal" checked><div><b>Penghantaran Biasa</b><div class="meta">Caj penghantaran RM 3.00</div></div></label>
-    <h3 style="margin-top:14px">Maklumat Anda</h3>
-    <input type="text" id="nm" placeholder="Nama">
-    <input type="tel" id="ph" placeholder="No. telefon">
-    <textarea id="ad" rows="2" placeholder="Alamat penghantaran"></textarea>
-    <textarea id="nt" rows="1" placeholder="Catatan (contoh: kurang pedas)"></textarea>
-    <div class="sum"><span>Jumlah makanan</span><span id="sub">RM 0.00</span></div>
-    <div class="sum"><span>Caj penghantaran</span><span id="fee">RM 3.00</span></div>
-    <div class="sum total"><span>Jumlah</span><span id="tot">RM 0.00</span></div>
-    <div class="err" id="err"></div>
-    <button class="btn" style="width:100%;padding:14px" id="send">Hantar Pesanan ke WhatsApp</button>
-    <p class="meta" style="text-align:center">Pembayaran disahkan melalui WhatsApp selepas pesanan dihantar.</p>
-  </div>
-</div>
-
 <script>
-// UBAH DI SINI: nombor WhatsApp kedai (format 60, tanpa + dan tanpa sempang) dan harga
-var WA_NUMBER = "60192993681";
-// Tampal URL Web app Apps Script di sini (selepas Deploy). Kosong = pesanan hanya ke WhatsApp.
-var SHEET_URL = "";
-function post(p){
-  if(!SHEET_URL) return Promise.resolve();
-  try{
-    return Promise.race([
-      fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p),keepalive:true}).catch(function(){}),
-      new Promise(function(r){setTimeout(r,3000);})
-    ]);
-  }catch(x){return Promise.resolve();}
-}
-var MENU = [
- {id:1,c:"nasi",n:"Nasi Ayam Rempah Balado",d:"Ayam rempah digoreng, disiram sambal balado.",p:10,r:4.8,rv:[["Aisyah","Rempahnya meresap, sambal balado memang kena!"],["Hafiz","Ayam rangup luar, lembut dalam. Wajib cuba."],["Nurul","Pedas yang sedap, saya order lagi minggu depan."]]},
- {id:2,c:"nasi",n:"Nasi Ayam Crispy Balado",d:"Ayam rangup bersalut sambal balado.",p:11,r:4.7,rv:[["Farid","Crispy betul, sampai rumah masih rangup."],["Siti","Anak-anak pun suka, boleh minta kurang pedas."]]},
- {id:3,c:"nasi",n:"Nasi Ayam Goreng Kunyit Balado",d:"Ayam goreng kunyit wangi dengan sambal balado.",p:8.5,r:4.9,rv:[["Zul","Kunyit wangi, balado pun mantap. Terbaik!"],["Mira","Porsi cukup, harga berpatutan."]]},
- {id:4,c:"nasi",n:"Nasi Ikan Keli Balado",d:"Ikan keli goreng garing dimasak balado.",p:9,r:4.6,rv:[["Amir","Ikan keli garing, tak hanyir langsung."],["Lina","Sambal balado dia pekat, memang sedap makan panas-panas."]]},
- {id:5,c:"air",n:"Air Jagung",d:"Manis, segar dan sejuk.",p:4,r:4.5,rv:[["Hana","Jagung dia pekat, tak terlalu manis."]]},
- {id:6,c:"air",n:"Air Coklat",d:"Coklat pekat, sedap bersama nasi pedas.",p:5,r:4.6,rv:[["Daniel","Pekat dan sejuk, pemadam pedas yang bagus."]]},
- {id:7,c:"air",n:"Air Lemon",d:"Masam manis menyegarkan.",p:4,r:4.7,rv:[["Sarah","Lemon segar, memang padan dengan balado."]]}
-];
-var FEES = {express:5, normal:3};
-var ICON = {1:"🍗",2:"🍗",3:"🍛",4:"🐟",5:"🌽",6:"🍫",7:"🍋"};
-var cart = {};
-function rm(v){return "RM " + v.toFixed(2);}
-function stars(r){var f=Math.round(r);return "★★★★★".slice(0,f)+"☆☆☆☆☆".slice(0,5-f);}
-function el(id){return document.getElementById(id);}
+// ===== PICKUP =====
+(function(){
+  FEES.pickup=0;
+  el("o2").insertAdjacentHTML("afterend",'<label class="opt" id="o3"><input type="radio" name="d" value="pickup"><div><b>Pickup (ambil sendiri)</b><div class="meta">Percuma, tiada caj</div></div></label>');
+  el("ad").insertAdjacentHTML("afterend",'<input type="text" id="tm" placeholder="Masa nak ambil (contoh: 1.30 petang)" hidden>');
+  el("tm").style.display="none";
+  document.querySelectorAll("input[name=d]").forEach(function(i){i.onchange=function(){
+    var m=mode(),p=m==="pickup";
+    el("o1").classList.toggle("sel",m==="express");el("o2").classList.toggle("sel",m==="normal");el("o3").classList.toggle("sel",p);
+    el("ad").style.display=p?"none":"";el("tm").style.display=p?"":"none";el("tm").hidden=!p;
+    el("fee").previousElementSibling.textContent=p?"Caj pickup":"Caj penghantaran";
+    el("err").textContent="";totals();
+  };});
+  var hantar=el("send").onclick;
+  el("send").onclick=function(){
+    if(mode()!=="pickup")return hantar();
+    var nm=el("nm").value.trim(),ph=el("ph").value.trim(),tm=el("tm").value.trim(),nt=el("nt").value.trim();
+    if(!count()){el("err").textContent="Sila pilih makanan dahulu.";return;}
+    if(!nm||!ph||!tm){el("err").textContent="Sila isi nama, no. telefon dan masa ambil.";return;}
+    el("err").textContent="";
+    var s=subtotal(),oid="BAL-"+Date.now().toString().slice(-8);
+    var list=MENU.filter(function(x){return cart[x.id];});
+    var t="Salam, saya nak order PICKUP dari Masakan Balado.\nNo. Pesanan: "+oid+"\n\n"
+      +list.map(function(x){return "• "+cart[x.id]+" × "+x.n+" – "+rm(cart[x.id]*x.p);}).join("\n")
+      +"\n\nJUMLAH: "+rm(s)+"\n\nNama: "+nm+"\nTelefon: "+ph+"\nMasa ambil: "+tm+(nt?"\nCatatan: "+nt:"")
+      +"\n\nSila sahkan pesanan dan maklumkan cara pembayaran. Terima kasih!";
+    post({id:oid,name:nm,phone:ph,address:"Pickup, masa: "+tm,items:list.map(function(x){return cart[x.id]+" × "+x.n;}).join("; "),subtotal:s,fee:0,delivery:"Pickup",note:nt})
+      .then(function(){window.location.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t);});
+  };
+})();
 
-function render(){
-  ["nasi","air"].forEach(function(cat){
-    var h="";
-    MENU.filter(function(m){return m.c===cat;}).forEach(function(m){
-      var q=cart[m.id]||0;
-      h+='<div class="card"><div class="row"><div class="ico">'+ICON[m.id]+'</div><div style="flex:1"><div class="name">'+m.n+(m.id===3?' <span class="badge">Terlaris</span>':'')+'</div><div class="meta">'+m.d+'</div>'
-       +'<div class="meta"><span class="stars">'+stars(m.r)+'</span> <b>'+m.r.toFixed(1)+'</b> · '+m.rv.length+' ulasan</div></div>'
-       +'<div class="price">'+rm(m.p)+'</div></div>'
-       +'<div class="row" style="align-items:center;margin-top:8px"><button class="link" data-rv="'+m.id+'">Lihat ulasan pelanggan</button>'
-       +(q?'<div class="qty"><button data-m="'+m.id+'" aria-label="Kurang">−</button><b>'+q+'</b><button data-a="'+m.id+'" aria-label="Tambah">+</button></div>'
-          :'<button class="btn" data-a="'+m.id+'">Tambah</button>')+'</div>'
-       +'<div class="reviews" id="rv'+m.id+'">'+m.rv.map(function(x){return '<div class="rev"><b>'+x[0]+'</b> <span class="stars">★★★★★</span><br>'+x[1]+'</div>';}).join("")+'</div></div>';
+// ===== ANIMASI BLACK HOLE (ketik skrin untuk skip) =====
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var c=document.createElement("canvas"),g=c.getContext("2d");
+  c.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:50";
+  var W=innerWidth,H=innerHeight,x=W/2,y=H/2,R=Math.hypot(x,y),col=["#ffc21a","#ff7a18","#d3141f","#fff3df"],P=[],t0=Date.now();
+  c.width=W;c.height=H;document.body.appendChild(c);
+  for(var i=0;i<400;i++)P.push({a:Math.random()*6.283,r:Math.random(),c:col[i%4],s:.5+Math.random()});
+  c.onclick=function(){c.remove();};
+  g.fillStyle="#000";g.fillRect(0,0,W,H);
+  (function frame(){
+    if(!c.isConnected)return;
+    var t=(Date.now()-t0)/1000,core=18+Math.min(t/2,1)*42;
+    g.globalCompositeOperation="source-over";
+    g.fillStyle="rgba(0,0,0,.22)";g.fillRect(0,0,W,H);
+    P.forEach(function(p){
+      var r=core+p.r*R,a=p.a;
+      g.beginPath();g.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r*.75);
+      p.r-=.004*p.s*(1+t*2);if(p.r<0){p.r=1;return;}
+      p.a+=.012*p.s+2.2/r;r=core+p.r*R;
+      g.lineTo(x+Math.cos(p.a)*r,y+Math.sin(p.a)*r*.75);
+      g.strokeStyle=p.c;g.lineWidth=p.s*1.6;g.stroke();
     });
-    el(cat).innerHTML=h;
-  });
-  totals();
-}
-function mode(){return document.querySelector('input[name=d]:checked').value;}
-function subtotal(){var s=0;MENU.forEach(function(m){s+=(cart[m.id]||0)*m.p;});return s;}
-function count(){var c=0;for(var k in cart)c+=cart[k];return c;}
-function totals(){
-  var s=subtotal(),c=count(),f=c?FEES[mode()]:0;
-  el("bcount").textContent=c+" item";el("btotal").textContent=rm(s);
-  el("sub").textContent=rm(s);el("fee").textContent=rm(f);el("tot").textContent=rm(s+f);
-  var h="";
-  MENU.forEach(function(m){var q=cart[m.id];if(q)h+='<div class="sum"><span>'+q+' × '+m.n+'</span><span>'+rm(q*m.p)+'</span></div>';});
-  el("lines").innerHTML=h||'<div class="empty">Troli masih kosong.</div>';
-}
-function change(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];var open=document.querySelectorAll(".reviews.open");var ids=[].map.call(open,function(o){return o.id;});render();ids.forEach(function(i){el(i).classList.add("open");});}
-
-document.addEventListener("click",function(e){
-  var t=e.target;
-  if(t.dataset.a)change(+t.dataset.a,1);
-  else if(t.dataset.m)change(+t.dataset.m,-1);
-  else if(t.dataset.rv)el("rv"+t.dataset.rv).classList.toggle("open");
-});
-el("open").onclick=function(){el("sheet").classList.add("open");};
-el("close").onclick=function(){el("sheet").classList.remove("open");};
-document.querySelectorAll("input[name=d]").forEach(function(i){i.onchange=function(){
-  el("o1").classList.toggle("sel",mode()==="express");el("o2").classList.toggle("sel",mode()==="normal");totals();};});
-
-el("send").onclick=function(){
-  var nm=el("nm").value.trim(),ph=el("ph").value.trim(),ad=el("ad").value.trim();
-  if(!count()){el("err").textContent="Sila pilih makanan dahulu.";return;}
-  if(!nm||!ph||!ad){el("err").textContent="Sila isi nama, no. telefon dan alamat.";return;}
-  el("err").textContent="";
-  var m=mode(),f=FEES[m],s=subtotal();
-  var oid="BAL-"+new Date().toISOString().slice(5,10).replace("-","")+"-"+Math.floor(1000+Math.random()*9000);
-  var t="Salam, saya nak order dari Masakan Balado.\nNo. Pesanan: "+oid+"\n\n";
-  MENU.forEach(function(x){if(cart[x.id])t+="• "+cart[x.id]+" × "+x.n+" – "+rm(cart[x.id]*x.p)+"\n";});
-  t+="\nJumlah makanan: "+rm(s)+"\nPenghantaran: "+(m==="express"?"Segera (paling cepat 30 minit)":"Biasa")+" – "+rm(f)+"\nJUMLAH: "+rm(s+f)+"\n\nNama: "+nm+"\nTelefon: "+ph+"\nAlamat: "+ad;
-  var nt=el("nt").value.trim();if(nt)t+="\nCatatan: "+nt;
-  t+="\n\nSila sahkan pesanan dan maklumkan cara pembayaran. Terima kasih!";
-  var items=MENU.filter(function(x){return cart[x.id];}).map(function(x){return cart[x.id]+" × "+x.n;}).join("; ");
-  var go=function(){window.location.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t);};
-  el("send").disabled=true;el("send").textContent="Menghantar...";
-  setTimeout(function(){el("send").disabled=false;el("send").textContent="Hantar Pesanan ke WhatsApp";},6000);
-  post({id:oid,name:nm,phone:ph,address:ad,items:items,subtotal:s,fee:f,delivery:m==="express"?"Segera (30 minit)":"Biasa",note:nt}).then(go);
-};
-render();
+    g.beginPath();g.arc(x,y,core,0,6.283);g.fillStyle="#000";g.fill();
+    g.strokeStyle="#ffc21a";g.lineWidth=4;g.stroke();
+    if(t>2){ // lubang membesar, menu muncul
+      var k=Math.min((t-2)/.8,1);
+      g.globalCompositeOperation="destination-out";g.beginPath();g.arc(x,y,core+k*k*R,0,6.283);g.fill();
+      if(k===1){c.remove();return;}
+    }
+    requestAnimationFrame(frame);
+  })();
+})();
 </script>
-</body>
-</html>
